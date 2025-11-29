@@ -1,0 +1,73 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>{%block title%}{%endblock%}</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="{%static 'assets/favicon.ico'%}" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="{%static 'css/styles.css'%}" rel="stylesheet" />
+    </head>
+    <body class="{% if request.COOKIES.sb_sidebar == 'toggled' %}sb-sidenav-toggled{% endif %}">
+        <div class="d-flex" id="wrapper">
+            <!-- Sidebar-->
+            <div class="border-end bg-white" id="sidebar-wrapper">
+                <div class="sidebar-heading border-bottom bg-light">Web単語帳</div>
+                <div class="list-group list-group-flush">
+                    {%if user.is_authenticated%}
+                        <a class="list-group-item list-group-item-action list-group-item-light p-3" href="{%url 'kadaiapp:tango'%}">単語帳</a>
+                        <a class="list-group-item list-group-item-action list-group-item-light p-3" href="{%url 'kadaiapp:touroku'%}">単語登録</a>
+                    {%else%}
+                        <a href="{%url 'accounts:login'%}" class="list-group-item list-group-item-action list-group-item-light p-3">ログイン</a>
+                    {%endif%}
+                    <a class="list-group-item list-group-item-action list-group-item-light p-3" href="{%url 'kadaiapp:contact'%}">Contact</a>
+                </div>
+            </div>
+            <!-- Page content wrapper-->
+            <div id="page-content-wrapper">
+                <!-- Top navigation-->
+                <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                    <div class="container-fluid">
+                        <button class="btn btn-primary" id="sidebarToggle">Toggle Menu</button>
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav ms-auto mt-2 mt-lg-0 d-flex align-items-center">
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'kadaiapp:index' %}">Home</a>
+                                </li>
+                                {% if user.is_authenticated %}
+                                <li class="nav-item">
+                                    <form action="{% url 'accounts:logout' %}" method="post" class="m-0 p-0 d-flex">
+                                        {% csrf_token %}
+                                        <button type="submit" class="nav-link btn btn-link m-0 p-0">logout</button>
+                                    </form>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'password_reset' %}">reset password</a>
+                                </li>
+                                {% else %}
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'accounts:signup' %}">signup</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'accounts:login' %}">login</a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                {%block contents%}{%endblock%}
+            </div>
+        </div>
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="{%static 'js/scripts.js' %}"></script>
+    </body>
+
+</html>

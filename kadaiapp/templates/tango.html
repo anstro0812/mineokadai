@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}word{% endblock %}
+
+{% block contents %}
+
+
+<style>
+    /* 初期状態 */
+    .box1 {
+        background-color: cyan;
+        transition: background-color 0.5s;
+        height: 355px;
+    }
+    #wordArea {
+        font-size: 500%;
+        color: black;
+        transition: color 0.5s;
+    }
+    /* 切り替え後 */
+    .box1.gray {
+        background-color: gray;
+        height: 355px;
+    }
+    #wordArea.white {
+        color: white;
+    }
+
+    #wordArea.mean {
+        font-size: 150%; /* 意味のときの小さめサイズ */
+    }
+
+
+    
+    /* ボタンの初期状態 */
+    #meanButton {
+        font-size: 20px;
+        padding: 8px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        background-color: white;
+        color: black;
+        border: 2px solid black;
+        transition: background-color 0.4s, color 0.4s, border-color 0.4s;
+    }
+
+    /* ボタン切り替え後 */
+    #meanButton.active {
+        background-color: black;
+        color: white;
+        border-color: white;
+    }
+
+    .btn-area {
+        text-align: center;
+        padding-bottom: 20px;
+    }
+</style>
+
+{%if has_word%}
+<div class="box1" id="box1">
+    <div style="padding: 50px 20px; height: 236px;">
+        <p style="text-align: center;" id="wordArea">
+            {% for record in object_list %}
+                {{ record.word }}
+            {% endfor %}
+        </p>
+    </div>
+
+    <div class="btn-area">
+        <button type="button" id="meanButton">
+            意味
+        </button>
+    </div>
+    {% for record in object_list %}
+    <p style="padding: 5px;">
+        <a href="{% url 'kadaiapp:delete' record.pk %}" class="btn" style="background-color: #aaa; border-color: #000; border-width: 2px;">削除</a>
+    </p>
+    {% endfor %}
+</div>
+
+<script>
+    // Djangoテンプレート → JS へ値を渡す
+    const words = [
+        {% for record in object_list %}
+            {
+                word: "{{ record.word }}",
+                {% if record.HTread %}
+                    mean: "読み方：{{ record.HTread|escapejs }}<br>意味：{{ record.mean|escapejs }}"
+                {% else %}
+                    mean: "意味：{{ record.mean|escapejs }}"
+                {% endif %}
+            },
+        {% endfor %}
+    ];
+
+    const wordArea = document.getElementById("wordArea");
+    const box1 = document.getElementById("box1");
+    const meanButton = document.getElementById("meanButton");
+
+    let showingWord = true;
+    
+
+
+function splitByLength(text, maxChars) {
+    let result = '';
+    for (let i = 0; i < text.length; i += maxChars) {
+        result += text.slice(i, i + maxChars) + '<br>';
+    }
+    return result;
+}
+
+// 意味表示に適用
+meanButton.addEventListener("click", () => {
+    if (showingWord) {
+        // word → mean
+        let combinedMean = words.map(w => w.mean).join(' ');
+        wordArea.innerHTML = splitByLength(combinedMean, 30); // 1行20文字ごとに改行
+        box1.classList.add("gray");
+        wordArea.classList.add("white");
+        wordArea.classList.add("mean");
+        meanButton.textContent = "単語";
+    } else {
+        // mean → word
+        wordArea.innerHTML = words.map(w => w.word).join("<br>");
+        box1.classList.remove("gray");
+        wordArea.classList.remove("white");
+        wordArea.classList.remove("mean");
+        meanButton.textContent = "意味";
+    }
+
+    showingWord = !showingWord;
+});
+
+</script>
+<div style="margin: 10px;">
+    {% include 'pagination.html' %}
+</div>
+{%else%}
+<div style="margin: 15px;">
+    <h1 style="text-align: center; padding-top: 80px;">単語が登録されていません</h1>
+</div>
+<div style="margin: 60px; text-align: center; ">
+    <a href="{%url 'kadaiapp:touroku'%}" class="btn btn-secondary my-2" style="width: 150px; height: 80px; font-size: 150%; padding: 20px 5px;" >単語登録へ</a>
+</div>
+
+{%endif%}
+{% endblock %}

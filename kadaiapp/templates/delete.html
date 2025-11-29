@@ -1,0 +1,15 @@
+{%extends 'base.html'%}
+{%load static%}
+{%block title%}delete{%endblock%}
+{%block contents%}
+<div style="margin: 40px;">
+<h2>本当に削除しますか？</h2>
+<p>{{ object.word }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-secondary my-2">削除</button>
+    <a href="{% url 'kadaiapp:tango'%}" class="btn btn-secondary my-2">キャンセル</a>
+</form>
+</div>
+{%endblock%}
