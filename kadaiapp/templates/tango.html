@@ -58,8 +58,8 @@
 </style>
 
 {%if has_word%}
-<div class="box1" id="box1">
-    <div style="padding: 50px 20px; height: 236px;">
+<div class="box1" id="box1" style="position: relative;">
+    <div style="padding: 50px 20px; min-height: 236px; max-height: 100%;">
         <p style="text-align: center;" id="wordArea">
             {% for record in object_list %}
                 {{ record.word }}
@@ -67,13 +67,13 @@
         </p>
     </div>
 
-    <div class="btn-area">
+    <div class="btn-area" style="position: absolute; bottom: 30px; left: 0; right: 0;">
         <button type="button" id="meanButton">
             意味
         </button>
     </div>
     {% for record in object_list %}
-    <p style="padding: 5px;">
+    <p style="padding: 5px; position: absolute; left: 3px; bottom: 3px;">
         <a href="{% url 'kadaiapp:delete' record.pk %}" class="btn" style="background-color: #aaa; border-color: #000; border-width: 2px;">削除</a>
     </p>
     {% endfor %}

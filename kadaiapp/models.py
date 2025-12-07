@@ -17,12 +17,14 @@ class Words(models.Model):
 
     HTread = models.CharField(
         verbose_name='読み方',
+        max_length=40,
         blank=True,
         null=True
     )
 
     mean = models.TextField(
         verbose_name='意味',
+        max_length=50,
         blank=False
     )
 

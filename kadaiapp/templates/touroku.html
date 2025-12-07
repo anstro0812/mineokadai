@@ -18,15 +18,15 @@
               {% csrf_token %}
               <table>
                 <tr>
-                  <th>登録する単語</th>
+                  <th>登録する単語<small style="color: red; font-size: 8px;">※必須</small></th>
                   <td>{{ form.word }}</td>
                 </tr>
                 <tr>
-                  <th>読み方</th>
+                  <th>読み方<small style="color: #aaa; font-size: 8px;">※任意</small></th>
                   <td>{{ form.HTread }}</td>
                 </tr>
                 <tr>
-                  <th>意味</th>
+                  <th>意味<small style="color: red; font-size: 8px;">※必須</small></th>
                   <td>{{ form.mean }}</td>
                 </tr>
               </table>
